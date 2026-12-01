@@ -2150,6 +2150,13 @@ body .marquee{padding:22px 0 !important}
 .featured-frame{top:32px !important}
 @media (max-width:900px){.bh{padding-bottom:20px !important}body .marquee{padding:14px 0 !important}}
 @media (max-width:860px){.featured{padding-top:20px !important}}
+
+/* headline blue line: one slow light sweep, left to right, each time a statement comes in; then solid teal */
+.bh-head .acc{background-image:linear-gradient(90deg,#0077A7 0%,#0077A7 30%,#3F9FC8 40%,#8CC4DB 50%,#3F9FC8 60%,#0077A7 70%,#0077A7 100%);
+  background-size:300% 100%;background-position:0% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bh-head.on .acc{animation:bhSweep 2.2s cubic-bezier(.45,0,.25,1) .25s both}
+@keyframes bhSweep{from{background-position:100% 0}to{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none}}
 </style>
 
 
