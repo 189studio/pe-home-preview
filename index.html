@@ -2985,13 +2985,13 @@ body.sys .marquee-item::after, body .marquee-item::after{margin-left:34px}
     function step(d){p+=d;place(true);if(p>=2*n||p<n)setTimeout(function(){if(p>=2*n)p-=n;else if(p<n)p+=n;place(false)},950);}
     function start(){clearInterval(timer);timer=setInterval(function(){step(1)},4500);}
     place(false);addEventListener('resize',function(){place(false)});
-    // starts with the headline, once the intro has revealed the hero
-    if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done'))start();
-    else{var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done')){mo.disconnect();start();}});
-      mo.observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(function(){if(!timer)start();},12000);}
+    // no auto-roll: the list moves only while the pointer is over it (or by two-finger scroll / swipe)
+    var rollEl=roll.querySelector('.pc-win');
+    rollEl.addEventListener('mouseenter',function(){step(1);clearInterval(timer);timer=setInterval(function(){step(1)},1800);});
+    rollEl.addEventListener('mouseleave',function(){clearInterval(timer);timer=null;});
     // two-finger scroll or a swipe over the list moves it by hand; auto-roll resumes after 6s
     var win=roll.querySelector('.pc-win'),acc=0,last=0,ty=null;
-    function nudge(d){var now=Date.now();if(now-last<180)return;last=now;step(d);clearInterval(timer);clearTimeout(pause);pause=setTimeout(start,6000);}
+    function nudge(d){var now=Date.now();if(now-last<180)return;last=now;clearInterval(timer);timer=null;step(d);}
     win.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>=36){nudge(acc>0?1:-1);acc=0;}},{passive:false});
     win.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
     win.addEventListener('touchmove',function(e){if(ty===null)return;var d=ty-e.touches[0].clientY;if(Math.abs(d)>28){e.preventDefault();nudge(d>0?1:-1);ty=e.touches[0].clientY;}},{passive:false});
