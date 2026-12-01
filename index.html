@@ -3276,17 +3276,17 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
     if(p>=n){setTimeout(function(){p-=n;place(false)},950);}}
   function show(k){h.forEach(function(e,j){e.classList.toggle('on',j===k)});}
   show(0);place(false);
-  var timer=setInterval(tickAll,4500);
+  var timer=setInterval(tickAll,4000);
   // the intro covers the hero for ~4s: restart the rotation when the headline is revealed, so statement 1 gets its full time
   if(!document.body.classList.contains('intro-text-in')&&!document.body.classList.contains('intro-done')){
-    var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')){mo.disconnect();clearInterval(timer);timer=setInterval(tickAll,4500);}});
+    var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')){mo.disconnect();clearInterval(timer);timer=setInterval(tickAll,4000);}});
     mo.observe(document.body,{attributes:true,attributeFilter:['class']});}
   function tickAll(){i=(i+1)%h.length;show(i);step(1);}
   addEventListener('resize',function(){place(false)});
   // two-finger scroll (trackpad / wheel) or a swipe over the list moves it by hand; auto-roll pauses, then resumes
   var win=document.querySelector('.bh-win'),acc=0,last=0,pause;
   function nudge(d){var now=Date.now();if(now-last<180)return;last=now;step(d);
-    clearInterval(timer);clearTimeout(pause);pause=setTimeout(function(){timer=setInterval(tickAll,4500);},6000);}
+    clearInterval(timer);clearTimeout(pause);pause=setTimeout(function(){timer=setInterval(tickAll,4000);},6000);}
   win.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();
     acc+=e.deltaY;if(Math.abs(acc)>=36){nudge(acc>0?1:-1);acc=0;}},{passive:false});
   var ty=null;
