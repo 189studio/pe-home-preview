@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-2 { fill: #6ba6c2; fill-opacity: 1; }
+
+      .cls-3 {
+        isolation: isolate;
+      }
+    </style>
+  </defs>
+  <g class="cls-3">
+    <g id="Layer_1" data-name="Layer 1">
+      <g>
+        
+        <path class="cls-2" d="M99.73,53.02c36.43,0,69.62,13.78,94.69,36.4C189.51,41.45,148.99,4.03,99.73,4.03S9.95,41.45,5.04,89.42c25.07-22.62,58.27-36.4,94.69-36.4Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
