@@ -2189,6 +2189,9 @@ body .marquee{padding:22px 0 !important}
 @keyframes bhSweep2{from{background-position:88% 0}to{background-position:0% 0}}
 .bh-head.on .acc{animation:bhSweep2 6.5s cubic-bezier(.2,.55,.35,1) 0s both !important}
 @media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none !important}}
+
+/* first load: hold the sweep while the intro covers the hero, so it plays the moment the headline appears */
+body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
 </style>
 
 
@@ -3274,6 +3277,10 @@ body .marquee{padding:22px 0 !important}
   function show(k){h.forEach(function(e,j){e.classList.toggle('on',j===k)});}
   show(0);place(false);
   var timer=setInterval(tickAll,4500);
+  // the intro covers the hero for ~4s: restart the rotation when the headline is revealed, so statement 1 gets its full time
+  if(!document.body.classList.contains('intro-text-in')&&!document.body.classList.contains('intro-done')){
+    var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')){mo.disconnect();clearInterval(timer);timer=setInterval(tickAll,4500);}});
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});}
   function tickAll(){i=(i+1)%h.length;show(i);step(1);}
   addEventListener('resize',function(){place(false)});
   // two-finger scroll (trackpad / wheel) or a swipe over the list moves it by hand; auto-roll pauses, then resumes
