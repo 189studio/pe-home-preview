@@ -1,13 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-
-
-<title>Point Energy Homepage</title>
-<style>html,body{background:#F0EADC}</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Point Energy | Portfolio decarbonization that gets built.</title>
 <meta name="description" content="Point Energy helps building owners improve building performance, reduce energy costs, optimize MEP systems, and deliver successful capital projects through commissioning, energy engineering, portfolio optimization, and practical technical consulting." />
 <meta name="robots" content="noindex, nofollow" />
 <style>:root{--vw:1vw;--vh:1vh;--svh:1svh}</style>
@@ -1845,355 +1841,127 @@ body.sys .pillar{background:#F0EADC}
 #vtog{position:fixed;z-index:99999;left:50%;bottom:18px;transform:translateX(-50%);display:flex;background:#fff;border:1px solid #0A1F2E;font:600 14px/1 sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 #vtog button{all:unset;cursor:pointer;padding:11px 18px;color:#0A1F2E}
 #vtog button.on{background:#0A1F2E;color:#F0EADC}
-</style><style id="sf">
-/* SALESFORCE-STYLE LAYER (mockup only). Stacking cards, curved dividers, gradient panels, scroll pop-ins.
-   Buttons untouched. No lime. */
+</style><style id="home-c">
+/* HOMEPAGE C (mockup) = the current homepage + Alyse's picks (Dec 2026):
+   hero layout unchanged; blue sweep on the accent line; "MEP Engineering & Advisory..." under the headline, no gold rule;
+   one MEP mention in the copy; dark scroll bar; rounded featured photos; fixed "Featured" label, no dates;
+   no "Scroll" cue; no curved dividers; stacking cards 01-04. */
 
-/* ---------- Curved dividers: a slice off the top of a big circle (r = 3280 on a 1440 frame),
-   so it meets the edges at an angle instead of turning vertical in the corners.
-   Drawn as a white cap on the BOTTOM of the dark section above, so it can cut the photo. ---------- */
-.featured, .kinetic-moment{position:relative}
-.featured::after, .kinetic-moment::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;z-index:5;pointer-events:none;
-  height:calc(5.6 * var(--vw));min-height:30px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80A3280 3280 0 0 1 1440 80Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
-}
-.kinetic-moment{padding-bottom:calc(5.6 * var(--vw) + 110px)}
-.pillars{padding-top:72px}
-.stats{padding-top:56px}
+/* --- hero: subheader sits under the rotating headline, no gold rule --- */
+.hero-h1 .eyebrow-line{display:none !important}
+body .hero .hero-h1, body.sys .hero .hero-h1{display:block !important;margin:10px 0 30px !important;padding:0 !important;
+  font-family:var(--font-display) !important;font-size:20px !important;line-height:1.3 !important;font-weight:600 !important;
+  color:#F0EADC !important;letter-spacing:-.005em;text-wrap:balance;max-width:min(56ch, 440px) !important}
+@media (max-width:860px){body .hero .hero-h1, body.sys .hero .hero-h1{font-size:17px !important;margin:-4px 0 22px !important}}
+.scroll-cue{display:none !important}
 
-/* ---------- Featured: photo fills the right half, bottom cut by the curve ---------- */
-.featured{max-width:none !important;margin:16px 0 0 !important;padding:0 0 0 56px !important;
-  min-height:calc(46 * var(--vw));display:flex;align-items:center}
-.featured-text{flex:0 0 38% !important;padding:0 40px calc(5.6 * var(--vw)) 0;position:relative;z-index:4}
-.featured-frame{position:absolute !important;top:0;right:0;bottom:0;width:54%;margin:0 !important;aspect-ratio:auto !important;
-  border-radius:28px 0 0 0 !important;z-index:2 !important}
-.featured-frame .featured-slide, .featured-frame a, .featured-frame img{height:100%}
-.scroll-cue{display:none}
-
-/* ---------- Headline accent: a gradient sweeps through once, left to right, then settles on solid teal.
-   Rides the same 18s cycle and delays as emReveal, so it plays each time a line comes in. ---------- */
+/* --- hero accent line: one light sweep, left to right, as each statement's blue line comes in.
+   Same 18s cycle and per-statement delays as the site's emReveal, so it plays with every statement. --- */
 .head-rot .hr-item em{
   background-image:linear-gradient(90deg,var(--accent) 0%,var(--accent) 30%,#0077A7 39%,#BFE0EE 50%,#0077A7 61%,var(--accent) 70%,var(--accent) 100%);
-  background-size:300% 100%;background-position:0% 0;
+  background-size:300% 100%;background-position:0% 0;padding-bottom:.12em;margin-bottom:-.12em;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation-name:emReveal, emSweep !important;animation-duration:18s, 18s;animation-iteration-count:infinite, infinite;
-}
-@keyframes emSweep{0%{background-position:100% 0}17%,100%{background-position:0% 0}}
-@media (prefers-reduced-motion:reduce){.head-rot .hr-item em{animation:none !important;background-position:0% 0}}
+  animation-name:emReveal, emSweep !important;animation-duration:18s, 18s !important;animation-iteration-count:infinite, infinite !important}
+@keyframes emSweep{0%{background-position:88% 0;animation-timing-function:cubic-bezier(.2,.55,.35,1)}18%,100%{background-position:0% 0}}
+/* the intro covers the hero: hold the headline cycle until it is revealed, so statement 1 and its sweep are seen */
+body.intro-lock:not(.intro-text-in) .head-rot .hr-item,
+body.intro-lock:not(.intro-text-in) .head-rot .hr-item em{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){.head-rot .hr-item em{animation:none !important;opacity:1}}
 
-/* ---------- Relief for the navy: big tonal slabs instead of one flat field.
-   The hero sits in a lighter navy panel (--bg-2) with large rounded bottom corners, inset from the edges;
-   the scroll bar runs on the base navy below it; the featured band is a third, in-between tone. ---------- */
-/* Headline spans the full width on the base navy; the copy and the drawing sit together in a lighter
-   panel that comes in from the left edge. The panel's top is measured (copy or drawing, whichever is higher). */
-.hero{background:transparent;margin:0 !important;isolation:isolate;--pt:60%}
-.hero::before{content:"";position:absolute;z-index:-1;left:0;right:var(--pr,56px);top:var(--pt);bottom:0;background:#0F2A3C;border-radius:0 44px 44px 0}
-.hero{padding-top:clamp(64px, calc(8 * var(--vw)), 132px) !important}
-.hero .headline{font-size:clamp(44px, calc(6.1 * var(--vw)), 112px) !important;max-width:none !important;line-height:.95 !important;margin-bottom:clamp(72px, calc(8 * var(--vw)), 128px) !important}
-.head-rot .hr-item em{display:block}
-@media (min-width:861px){.head-rot .hr-item, .head-rot .hr-item em{white-space:nowrap}}
-/* Headline split across the width: cream statement top-left, blue line flush to the right edge below it */
-.hero .headline, .hero .head-rot{text-align:left}
-.head-rot .hr-item em{text-align:right;margin-top:.04em}
-.hero .sub{padding-top:8px}
-@media (min-width:981px){.hero-doodle,.hero-parts{width:calc(38 * var(--vw)) !important;right:auto !important;left:calc(56px + min(56ch, 440px) + 64px) !important;bottom:var(--db,50px) !important;transform:none !important}
-  .hero .sub{display:flex;flex-direction:column;justify-content:center}}
-.featured{background:linear-gradient(180deg,#0A1F2E 0%,#0C2434 100%)}
-@media (max-width:860px){.hero::before{right:16px;border-radius:0 28px 28px 0}.hero .headline{margin-bottom:84px !important}}
-
-/* ---------- Hero copy: same words, less "brochure". Eyebrow loses its gold rule and becomes a quiet tag;
-   the paragraphs move to the sans, the first one comes in phrase by phrase. ---------- */
-.hero-h1 .eyebrow-line{display:none !important}
-body .hero .hero-h1, body.sys .hero .hero-h1{display:block !important;border:0;padding:0 !important;background:none !important;
-  font-size:26px !important;line-height:1.2 !important;font-weight:700;letter-spacing:-.015em;
-  color:#F0EADC !important;margin:0 0 20px !important;max-width:none}
-@media (max-width:860px){body .hero .hero-h1, body.sys .hero .hero-h1{font-size:21px !important}}
-.hero .sub, .hero .sub p{font-family:var(--font-display) !important}
-.hero .sub p:first-of-type{font-size:21px;line-height:1.45;color:#F0EADC;font-weight:500;letter-spacing:-.005em}
-.hero .sub p:nth-of-type(2){font-size:17px;line-height:1.6;color:#A8B8C2}
-.hero .sub .sub-sig{font-size:15px;font-weight:600;color:#64A3BD !important;margin-top:18px}
-@media (max-width:860px){.hero .sub p:first-of-type{font-size:18px}.hero .sub p:nth-of-type(2){font-size:16px}}
-
-/* Clean rag: subheader splits into even lines, paragraphs never end on a one-word line */
-body .hero .hero-h1{text-wrap:balance}
-.hero .sub p{text-wrap:pretty}
-
-/* Wordmark dot: the font's period is square; the brand dot is round. Draw it as a circle. */
+/* --- wordmark: round brand dot (the font's period is square) --- */
 body .brand .stop{font-size:1em !important;line-height:1 !important;color:transparent !important;display:inline-block;
   width:.24em;height:.24em;border-radius:50%;background:#0077A7;margin-left:.05em;overflow:hidden;vertical-align:baseline}
 
-/* ---------- Marquee like Salesforce's logo strip: sits in the dark, no band, no rules, edges fade out ---------- */
-body .marquee{background:transparent !important;border:0 !important;padding:30px 0 !important;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
-          mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)}
-body .marquee-track{color:#F0EADC !important;gap:40px}
-body.sys .marquee-item{font-family:var(--font-display);font-weight:600;font-size:22px !important;letter-spacing:-.01em;opacity:.92}
-body.sys .marquee-item::after{color:#EFC96F !important;-webkit-text-stroke:1.4px #EFC96F !important;margin-left:40px}
-@media (max-width:860px){body.sys .marquee-item{font-size:17px !important}body .marquee{padding:20px 0 !important}}
+/* --- scroll bar: dark navy instead of the cream band --- */
+body .marquee{background:#0A1F2E !important;border:0 !important;padding:26px 0 !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%)}
+body .marquee-track{color:#F0EADC !important}
+body .marquee-item, body.sys .marquee-item{color:#F0EADC !important}
+body.sys .marquee-item::after, body .marquee-item::after{color:#EFC96F !important;-webkit-text-stroke:1.4px #EFC96F !important}
+@media (max-width:860px){body .marquee{padding:18px 0 !important}}
 
-/* ---------- Stacking gradient cards (the four pillars) ---------- */
+/* --- featured: rounded photos, one fixed "Featured" label, no dates --- */
+.featured-frame{border-radius:28px !important;overflow:hidden}
+@media (max-width:860px){.featured-frame{border-radius:22px !important}}
+.featured-cap .featured-tag{display:none !important}
+.featured-text .pc-ftag{grid-area:1/1;margin-bottom:14px}
+.featured-text .featured-cap{grid-area:2/1 !important}
+.featured-text .featured-ctrl{grid-area:3/1 !important}
+
+/* --- stacking cards 01-04 (the "What we do" pillars) --- */
 .pillar-grid{width:100%;max-width:1240px;gap:0;margin:64px auto 0;padding-bottom:12vh}
 .pillar-row{display:contents}
 .pillar-row--offset{margin:0}
-.pillars .pillar{
-  --i:0;
-  position:sticky;
-  top:calc(88px + var(--i) * 54px);
-  height:min(560px, calc(100 * var(--vh) - 200px));
-  min-height:0;
-  margin-bottom:22vh;
-  border-radius:28px !important;
-  overflow:hidden;
-  display:grid;
-  grid-template-columns:1fr 44%;
-  grid-template-rows:54px 1fr;
-  color:#F0EADC;
-  box-shadow:0 -1px 0 rgba(255,255,255,.12) inset, 0 24px 60px rgba(10,31,46,.28);
-  transform-origin:50% 0;
-  transition:transform .35s cubic-bezier(.2,.65,.2,1), filter .35s;
-}
+.pillars .pillar, body.sys .pillars .pillar{
+  --i:0;position:sticky;top:calc(88px + var(--i) * 54px);
+  height:auto;min-height:min(500px, calc(100 * var(--vh, 1vh) - 200px));margin-bottom:22vh;
+  border-radius:28px !important;overflow:hidden;display:grid;grid-template-columns:1fr 44%;grid-template-rows:54px 1fr;
+  color:#F0EADC;box-shadow:0 -1px 0 rgba(255,255,255,.12) inset, 0 24px 60px rgba(10,31,46,.28);
+  transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.65,.2,1), filter .35s}
 .pillars .pillar:last-child, .pillar-row--offset .pillar:last-child{margin-bottom:0}
-.pillars .pillar[data-n="1"]{background:linear-gradient(115deg,#04415C 0%,#0077A7 100%)}
-.pillars .pillar[data-n="2"]{background:linear-gradient(115deg,#38421C 0%,#6E7F3A 100%)}
-.pillars .pillar[data-n="3"]{background:linear-gradient(115deg,#6E430F 0%,#DA8E2B 100%)}
-.pillars .pillar[data-n="4"]{background:linear-gradient(115deg,#2E5654 0%,#9FC3C1 100%)}
-
-.sf-tab{
-  grid-column:1; grid-row:1;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 36px;
-  font:600 16px/1 var(--font-body, sans-serif);
-  color:rgba(240,234,220,.86);
-  border-bottom:1px solid rgba(240,234,220,.12);
-}
-.sf-tab b{font-weight:600;color:#F0EADC;margin-right:14px;opacity:.6}
-.pillars .pillar-body-wrap{grid-column:1;grid-row:2;padding:24px 56px 48px;justify-content:center}
+body .pillars .pillar[data-n="1"]{background:linear-gradient(115deg,#004E6D 0%,#2B9BC7 100%) !important}
+body .pillars .pillar[data-n="2"]{background:linear-gradient(115deg,#3D481B 0%,#8FA252 100%) !important}
+body .pillars .pillar[data-n="3"]{background:linear-gradient(115deg,#7E480B 0%,#EBA84F 100%) !important}
+body .pillars .pillar[data-n="4"]{background:linear-gradient(115deg,#365F5D 0%,#B3D3D1 100%) !important}
+.pc-tab{grid-column:1;grid-row:1;display:flex;align-items:center;padding:0 36px;font:600 16px/1 var(--font-body, sans-serif);
+  color:rgba(240,234,220,.86);border-bottom:1px solid rgba(240,234,220,.12)}
+.pc-tab b{font-weight:600;color:#F0EADC;margin-right:14px;opacity:.6}
+.pillars .pillar-body-wrap{grid-column:1;grid-row:2;padding:36px 52px 44px !important;justify-content:center}
 .pillars .pillar-img{width:auto;grid-column:2;grid-row:1 / -1;aspect-ratio:auto;height:100%;margin:0;border-radius:0 !important;background:transparent}
-body.sys .pillars .pillar .pillar-num-big, .pillars .pillar .pillar-num-big{color:#EFC96F !important;margin-bottom:18px}
-.pillars .pillar-title{color:#F0EADC;font-size:clamp(28px,calc(2.6*var(--vw)),40px);line-height:1.08;margin-bottom:18px}
-.pillars .pillar-body{color:rgba(240,234,220,.82);font-size:18px;line-height:1.55;max-width:46ch}
-.pillars .pillar.sf-under{filter:brightness(.82)}
-
-/* progress rail */
-.sf-rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;
-  padding:10px;background:#fff;border:1px solid #C2BA9E;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s}
-.sf-rail.on{opacity:1;pointer-events:auto}
-.sf-rail a{width:38px;height:38px;display:grid;place-items:center;font:600 14px/1 var(--font-body,sans-serif);color:#5F584E;text-decoration:none;border-radius:10px;transition:background .25s,color .25s}
-.sf-rail a.on{background:#0A1F2E;color:#F0EADC}
-
-/* ---------- Scroll pop-ins: stronger rise + slight scale ---------- */
-.reveal{transform:translateY(56px) scale(.97);transition:opacity .8s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1)}
-.reveal.is-visible{transform:none}
-.sf-pop{opacity:0;transform:translateY(40px)}
-.sf-pop.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.65,.2,1),transform .8s cubic-bezier(.2,.65,.2,1)}
+body.sys .pillars .pillar .pillar-num-big, .pillars .pillar .pillar-num-big{color:#EFC96F !important;opacity:1;
+  font-size:clamp(40px, calc(3.4 * var(--vw, 1vw)), 58px) !important;margin-bottom:14px !important}
+.pillars .pillar-title{color:#F0EADC !important;font-size:clamp(26px, calc(2.2 * var(--vw, 1vw)), 36px) !important;line-height:1.08;margin-bottom:16px !important}
+.pillars .pillar-body{color:rgba(240,234,220,.86) !important;font-family:var(--font-display) !important;font-size:17px !important;line-height:1.6 !important;max-width:40ch !important}
+.pillars .pillar.pc-under{filter:brightness(.82)}
 .pillars .pillar.reveal{opacity:1;transform:none}
-.stats-wrap .stat.reveal{transform:translateY(70px)}
-.stats-wrap .stat.reveal.is-visible{transform:none}
-
-/* ---------- Mobile ---------- */
+.pillar:nth-child(1), .pillar:nth-child(1) .pillar-img, .pillar:nth-child(2), .pillar:nth-child(2) .pillar-img{border-radius:28px !important}
+.pillars .pillar .pillar-img{border-radius:0 !important}
+/* progress rail 01-04 */
+.pc-rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;
+  padding:10px;background:#fff;border:1px solid #C2BA9E;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+.pc-rail.on{opacity:1;pointer-events:auto}
+.pc-rail a{width:38px;height:38px;display:grid;place-items:center;font:600 14px/1 var(--font-body,sans-serif);color:#5F584E;text-decoration:none;border-radius:10px;transition:background .25s,color .25s}
+.pc-rail a.on{background:#0A1F2E;color:#F0EADC}
 @media (max-width:860px){
-  .featured{display:block;padding:0 !important;min-height:0}
-  .featured-text{padding:0 24px 28px}
-  .featured-frame{position:relative !important;width:100%;height:auto;aspect-ratio:4 / 3.4 !important;border-radius:22px 22px 0 0 !important}
-  .kinetic-moment{padding-bottom:110px}
-  .pillars{padding-top:48px}.stats{padding-top:40px}
   .pillar-grid{margin-top:40px}
-  .pillars .pillar{top:calc(76px + var(--i) * 46px);height:calc(100 * var(--svh) - 150px);max-height:640px;
-    grid-template-columns:1fr;grid-template-rows:46px 38% 1fr;border-radius:22px !important;margin-bottom:14vh}
-  .sf-tab{grid-column:1;padding:0 20px;font-size:14px}
-  .pillars .pillar-img{grid-column:1;grid-row:2;margin:0;height:auto;width:auto;border-radius:0 !important}
-  .pillars .pillar-body-wrap{grid-column:1;grid-row:3;padding:18px 22px 24px;justify-content:flex-start}
-  .pillars .pillar-num-big{font-size:40px;margin-bottom:10px}
-  .pillars .pillar-title{font-size:24px;margin-bottom:10px}
-  .pillars .pillar-body{font-size:15px}
-  .sf-rail{display:none}
-}
-@media (prefers-reduced-motion:reduce){.sf-pop{opacity:1;transform:none}.pillars .pillar{transition:none}}
-#vtog{display:none}
-</style><style id="hero-b">
-/* HERO B in the homepage (mockup). Cream top with the rotating headline + subheader; one big rounded
-   ink→deep-teal panel holding the paragraph, the five phrases and the sketch. The site's own intro
-   (photo + pen-drawn sketch) still runs: it lands the drawing on .hero-doodle inside the panel and
-   flies the photo into the featured frame. */
-nav{border-bottom:0 !important}
-.bh{position:relative;color:#0A1F2E;display:flex;flex-direction:column;
-  min-height:max(720px, calc(100 * var(--vh, 1vh) - 72px));padding:0 24px 64px;
-  /* two flat grounds, no curve: cream above, navy starting behind the lower part of the panel,
-     so the panel straddles the seam and hides most of it */
-  background:linear-gradient(#F0EADC 0,#F0EADC calc(100% - 220px),#0A1F2E calc(100% - 220px))}
-.bh-top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start;padding:36px 32px 40px;will-change:transform,opacity}
-.bh-heads{display:grid}
-.bh-head{grid-area:1/1;margin:0;font-family:var(--font-display);font-size:clamp(34px, calc(5.4 * var(--vw, 1vw)), 80px);line-height:.98;font-weight:700;letter-spacing:-.035em;color:#0A1F2E;
-  opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);text-wrap:balance}
-.bh-head.on{opacity:1;transform:none}
-.bh-head .acc{display:block;color:#0077A7;white-space:nowrap}
-.bh .hero-h1{display:block !important;margin:0 !important;padding:.55em 0 0 !important;max-width:none !important;text-align:right;font-family:var(--font-display) !important;
-  font-size:19px !important;line-height:1.45 !important;font-weight:600 !important;color:#5F584E !important;text-wrap:balance;background:none !important}
-.bh .hero-h1 .eyebrow-line{display:none !important}
-.bh-panel{flex:1;min-height:470px;position:relative;z-index:2;border-radius:28px;overflow:hidden;color:#F0EADC;
-  /* one fade, ink to deep teal, drifting slowly around the box: airy, never changes colour */
-  background:linear-gradient(115deg,#0A1F2E 35%,#0077A7 100%);background-size:220% 220%;
-  animation:bhDrift 18s ease-in-out infinite alternate;
-  display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);will-change:transform}
-.bh-words{position:relative;z-index:1;padding:44px 0 44px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;will-change:transform}
-.bh-lede{margin:0;font-family:var(--font-display);font-size:19px;line-height:1.5;text-wrap:pretty;color:#F0EADC;max-width:19.5em}
-.bh-phr{list-style:none;margin:0;padding:0;font-family:var(--font-display);font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
-.bh-phr li{padding:5px 0;text-wrap:balance;color:rgba(240,234,220,.6);transition:color .8s ease}
-.bh-phr li.hl{color:#FFFFFF}
-.bh-sketch{position:absolute;right:1.5%;bottom:3%;height:90%;aspect-ratio:2609/1515;max-width:68%;will-change:transform}
-.bh .hero-doodle, .bh .hero-parts{position:absolute !important;inset:0 !important;left:0 !important;top:0 !important;right:auto !important;bottom:auto !important;
-  width:100% !important;height:100% !important;max-width:none !important;transform:none !important;margin:0 !important}
-.bh .hero-doodle{object-fit:contain}
-
-/* the hero copy waits for the intro, like the old hero did */
-body.intro-lock .bh-top, body.intro-lock .bh-words{opacity:0}
-body.intro-text-in .bh-top, body.intro-text-in .bh-words{opacity:1;transition:opacity .9s ease}
-
-@media (max-width:900px){
-  .bh{min-height:0;padding:0 12px 40px;background:linear-gradient(#F0EADC 0,#F0EADC calc(100% - 160px),#0A1F2E calc(100% - 160px))}
-  .bh-top{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:14px 4px 22px}
-  .bh .hero-h1{font-size:15px !important;padding:0 !important;text-align:left}
-  .bh-head{font-size:clamp(26px, calc(8.1 * var(--vw, 1vw)), 44px)}
-  .bh-panel{display:flex;flex-direction:column;border-radius:22px;min-height:0}
-  .bh-sketch{position:relative;order:-1;right:auto;bottom:auto;height:auto;width:100%;max-width:none;margin:22px 0 0}
-  .bh-words{padding:26px 22px 30px;gap:24px}
-  .bh-lede{font-size:17px;max-width:none}
-  .bh-phr{font-size:20px}
-}
-@keyframes bhDrift{0%{background-position:0% 0%}35%{background-position:70% 35%}70%{background-position:40% 90%}100%{background-position:100% 60%}}
-@media (prefers-reduced-motion:reduce){.bh-panel{animation:none}.bh-head{transition:none}.bh-phr li{transition:none}}
-
-/* phrases as a rolling window: the white line full in the middle, half of the one above and below */
-.bh-panel{grid-template-columns:minmax(0,600px) minmax(0,1fr) !important}
-.bh-roll{position:relative;width:max-content;max-width:100%;padding:22px 0}
-.bh-win{--lh:40px;height:calc(var(--lh) * 3);overflow:hidden;
-  -webkit-mask-image:linear-gradient(#0000 0,#000 30%,#000 70%,#0000 100%);mask-image:linear-gradient(#0000 0,#000 30%,#000 70%,#0000 100%)}
-.bh-win .bh-phr{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.bh-win .bh-phr li{height:var(--lh);line-height:var(--lh);padding:0 !important;white-space:nowrap;font-size:24px}
-  background:transparent;color:#64A3BD;display:grid;place-items:center;cursor:pointer;padding:0}
-@media (max-width:900px){.bh-win{--lh:34px}.bh-win .bh-phr li{font-size:18px}.bh-roll{width:100%}}
-
-/* subheader on the cream, one line, directly under the headline */
-.bh-top{grid-template-columns:minmax(0,1fr) !important;padding-bottom:36px !important}
-.bh .bh-sub{margin:6px 0 0 !important;padding:0 !important;white-space:nowrap;text-align:left;
-  color:#0A1F2E !important;font-size:20px !important;line-height:1.2 !important;letter-spacing:-.005em}
-/* drawing as big as the panel allows; text column tightened to sit close to it */
-.bh-panel{grid-template-columns:560px minmax(0,1fr) !important}
-.bh-words{padding:36px 0 36px 32px !important;gap:18px !important;justify-content:center !important}
-.bh-lede{font-size:18px !important;line-height:1.5 !important;max-width:none !important;padding-right:8px}
-.bh-roll{padding:0 !important}
-.bh-win .bh-phr li{font-size:18px !important}
-.bh-win{--lh:32px}
-.bh-sketch{right:20px !important;top:4% !important;bottom:auto !important;height:92% !important;max-width:calc(100% - 570px) !important}
-@media (max-width:900px){
-  .bh .bh-sub{white-space:normal;padding:0 !important;margin:12px 0 0 !important;font-size:17px !important}
-  .bh-panel{grid-template-columns:none !important}
-  .bh-sketch{top:auto !important;bottom:auto !important;right:auto !important;height:auto !important;max-width:none !important;margin:14px 0 0}
-  .bh-win .bh-phr li{font-size:17px !important;white-space:normal !important;line-height:1.25 !important;display:flex;align-items:center}.bh-win{--lh:50px}
-}
-
-/* featured: text starts at the top (under the scroll bar), bigger, no dead space above it; scroll bar evenly spaced */
-.featured{margin-top:0 !important;align-items:flex-start !important}
-.featured-text{padding:40px 48px calc(5.6 * var(--vw, 1vw)) 0 !important}
-.featured-text .featured-tag{font-size:17px !important;margin-bottom:18px !important}
-.featured-text .featured-title .fp-name{display:block;font-size:clamp(34px, calc(3.6 * var(--vw, 1vw)), 60px) !important;line-height:1.05}
-.featured-text .featured-title{font-size:clamp(34px, calc(3.6 * var(--vw, 1vw)), 60px) !important;margin-bottom:28px !important}
-.featured-text .fp-desc{display:block;margin-top:18px;font-family:var(--font-display) !important;font-size:20px !important;line-height:1.45 !important;color:#C9D3D9;max-width:26em;text-wrap:balance}
-.featured-ctrl{margin-top:8px}
-body .marquee{padding:34px 0 !important}
-@media (max-width:860px){
-  .featured-text{padding:24px 24px 28px !important}
-  .featured-text .featured-title, .featured-text .featured-title .fp-name{font-size:30px !important}
-  .featured-text .fp-desc{font-size:17px !important}
-}
-
-/* stacking cards: content sets the height (never clipped), calmer type, subtle same-hue gradients */
-.pillars .pillar{height:auto !important;min-height:min(500px, calc(100 * var(--vh, 1vh) - 200px))}
-.pillars .pillar-body-wrap{padding:36px 52px 44px !important;justify-content:center}
-.pillars .pillar .pillar-num-big, body.sys .pillars .pillar .pillar-num-big{font-size:clamp(40px, calc(3.4 * var(--vw, 1vw)), 58px) !important;margin-bottom:14px !important}
-.pillars .pillar-title{font-size:clamp(26px, calc(2.2 * var(--vw, 1vw)), 36px) !important;margin-bottom:16px !important}
-.pillars .pillar-body{font-family:var(--font-display) !important;font-size:17px !important;line-height:1.6 !important;max-width:40ch !important}
-.pillars .pillar[data-n="1"]{background:linear-gradient(115deg,#004E6D 0%,#2B9BC7 100%) !important}
-.pillars .pillar[data-n="2"]{background:linear-gradient(115deg,#3D481B 0%,#8FA252 100%) !important}
-.pillars .pillar[data-n="3"]{background:linear-gradient(115deg,#7E480B 0%,#EBA84F 100%) !important}
-.pillars .pillar[data-n="4"]{background:linear-gradient(115deg,#365F5D 0%,#B3D3D1 100%) !important}
-@media (max-width:860px){
-  .pillars .pillar{height:auto !important;min-height:0}
-  .pillars .pillar-body-wrap{padding:20px 22px 26px !important}
+  .pillars .pillar, body.sys .pillars .pillar{top:calc(76px + var(--i) * 46px);min-height:0;grid-template-columns:1fr;grid-template-rows:46px auto 1fr;
+    border-radius:22px !important;margin-bottom:14vh}
+  .pc-tab{padding:0 20px;font-size:14px}
+  .pillars .pillar-img{grid-column:1;grid-row:2;aspect-ratio:16/10;height:auto}
+  .pillars .pillar-body-wrap{grid-column:1;grid-row:3;padding:20px 22px 26px !important;justify-content:flex-start}
+  body.sys .pillars .pillar .pillar-num-big, .pillars .pillar .pillar-num-big{font-size:40px !important;margin-bottom:10px !important}
+  .pillars .pillar-title{font-size:24px !important}
   .pillars .pillar-body{font-size:15px !important}
+  .pc-rail{display:none}
 }
+@media (prefers-reduced-motion:reduce){.pillars .pillar{transition:none}}
+#vtog{display:none}
 
-/* panel: text and drawing as one centred group with even margins, not pinned to opposite edges */
-@media (min-width:901px){
-  .bh-panel{display:flex !important;align-items:center;justify-content:center;gap:clamp(40px, calc(4 * var(--vw, 1vw)), 72px);padding:48px clamp(40px, calc(4.5 * var(--vw, 1vw)), 80px)}
-  .bh-words{flex:0 1 430px;padding:0 !important;justify-content:center !important;gap:22px !important}
-  .bh-lede{font-size:20px !important;font-weight:500;line-height:1.45 !important;letter-spacing:-.005em;max-width:none !important;padding:0}
-  .bh-sketch{position:relative !important;top:auto !important;right:auto !important;bottom:auto !important;transform:none !important;
-    flex:0 1 auto;width:min(58%, 860px);height:auto !important;max-width:none !important}
-}
+/* --- the five phrases as a 3-line rolling list under the paragraph: white line in the middle, dim neighbours --- */
+.pc-roll{position:relative;margin-top:22px}
+.pc-win{--lh:34px;height:calc(var(--lh) * 3);overflow:hidden;cursor:ns-resize;
+  -webkit-mask-image:linear-gradient(#0000 0,#000 30%,#000 70%,#0000 100%);mask-image:linear-gradient(#0000 0,#000 30%,#000 70%,#0000 100%)}
+.pc-win ul{list-style:none;margin:0;padding:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc-win li{height:var(--lh);line-height:var(--lh);white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:19px;
+  letter-spacing:-.01em;color:rgba(240,234,220,.55);transition:color .8s ease}
+.pc-win li.hl{color:#FFFFFF}
+@media (max-width:860px){.pc-win{--lh:44px}.pc-win li{font-size:17px;white-space:normal;line-height:1.25;display:flex;align-items:center}}
+@media (prefers-reduced-motion:reduce){.pc-win ul,.pc-win li{transition:none}}
 
-/* scroll bar centred between the panel and the featured section: same 64px above the bar's padding as below it */
-.featured{padding-top:64px !important}
-.featured-frame{top:64px !important}
-.featured-text{padding-top:0 !important}
-@media (max-width:860px){.featured{padding-top:40px !important}.featured-frame{top:auto !important}}
-
-/* no straight rules near the curves: drop the hairline above the MEP discipline row and the kinetic section's edge lines */
-body .pillar-discipline, body.sys .pillar-discipline{border-top:0 !important}
-body .kinetic-moment{border-top:0 !important;border-bottom:0 !important}
-
-/* tighter scroll bar band: same space above and below, roughly half what it was */
-.bh{padding-bottom:32px !important}
-body .marquee{padding:22px 0 !important}
-.featured{padding-top:32px !important}
-.featured-frame{top:32px !important}
-@media (max-width:900px){.bh{padding-bottom:20px !important}body .marquee{padding:14px 0 !important}}
-@media (max-width:860px){.featured{padding-top:20px !important}}
-
-/* headline blue line: one slow light sweep, left to right, each time a statement comes in; then solid teal */
-.bh-head .acc{background-image:linear-gradient(90deg,#0077A7 0%,#0077A7 30%,#3F9FC8 40%,#8CC4DB 50%,#3F9FC8 60%,#0077A7 70%,#0077A7 100%);
-  background-size:300% 100%;background-position:0% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.bh-head.on .acc{animation:bhSweep 2.2s cubic-bezier(.45,0,.25,1) .25s both}
-@keyframes bhSweep{from{background-position:100% 0}to{background-position:0% 0}}
-@media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none}}
-
-/* featured: one fixed "Featured" label (no dates); project text centred on the photo; photo spaced to mirror the gap above the scroll bar */
-.featured-cap .featured-tag{display:none !important}
-.bh-ftag{display:block;margin-bottom:18px}
-@media (min-width:861px){
-  .featured{align-items:stretch !important}
-  .featured-text{display:flex !important;flex-direction:column;justify-content:center;padding-top:var(--ftop,32px) !important;padding-bottom:0 !important}
-  .featured-frame{top:var(--ftop,32px) !important}
-  .featured{padding-top:0 !important}
-}
-
-/* descenders were clipped by the text-clip box; slower sweep */
-.bh-head .acc{padding-bottom:.14em;margin-bottom:-.14em}
-.bh-head.on .acc{animation-duration:6s !important}
-
-/* featured text: keep the caption grid (captions stacked in one cell), label + caption + controls centred as one group */
-@media (min-width:861px){
-  .featured-text{display:grid !important;align-content:center;justify-content:start}
-}
-.featured-text .bh-ftag{grid-area:1/1}
-.featured-text .featured-cap{grid-area:2/1 !important}
-.featured-text .featured-ctrl{grid-area:3/1 !important}
-/* sweep starts the moment the blue line appears */
-.bh-head.on .acc{animation-delay:0s !important}
-
-/* slower sweep */
-.bh-head.on .acc{animation-duration:10s !important}
-
-/* sweep: band already entering on the first frame, fast start, long soft finish */
-@keyframes bhSweep2{from{background-position:88% 0}to{background-position:0% 0}}
-.bh-head.on .acc{animation:bhSweep2 6.5s cubic-bezier(.2,.55,.35,1) 0s both !important}
-@media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none !important}}
-
-/* first load: hold the sweep while the intro covers the hero, so it plays the moment the headline appears */
-body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
-</style>
-
+/* bigger scroll bar text and featured text (as in the B mockup) */
+body .marquee-item, body.sys .marquee-item{font-family:var(--font-display);font-weight:600 !important;font-size:22px !important;letter-spacing:-.01em}
+body .marquee-track{gap:40px}
+body.sys .marquee-item::after, body .marquee-item::after{margin-left:40px}
+.featured-text .pc-ftag{font-size:17px !important;margin-bottom:18px}
+.featured-text .featured-title, .featured-text .featured-title .fp-name{font-size:clamp(34px, calc(3.6 * var(--vw, 1vw)), 60px) !important;line-height:1.05}
+.featured-text .fp-name{display:block}
+.featured-text .fp-desc{display:block;margin-top:18px;font-family:var(--font-display) !important;font-size:20px !important;line-height:1.45 !important;color:#C9D3D9;max-width:26em;text-wrap:balance}
+.featured-text .featured-title{margin-bottom:28px !important}
+@media (max-width:860px){body .marquee-item, body.sys .marquee-item{font-size:17px !important}
+  .featured-text .featured-title, .featured-text .featured-title .fp-name{font-size:30px !important}.featured-text .fp-desc{font-size:17px !important}}
+</style></head>
+<body>
 
 <div class="intro" id="pe-intro" aria-hidden="true">
   <div class="intro-photo">
@@ -2308,34 +2076,14 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
 </div>
 
 <main>
-  <section class="bh">
-    <div class="bh-top">
-      <div class="bh-heads" aria-live="polite">
-        <p class="bh-head">Advanced spaces, <span class="acc">engineered to perform.</span></p>
-        <p class="bh-head">Building portfolios: optimized, <span class="acc">future-proofed.</span></p>
-        <p class="bh-head">Engineering partners for <span class="acc">the long haul.</span></p>
-        <p class="bh-head">Decarbonization that <span class="acc">gets built.</span></p>
-      </div>
-      <h1 class="hero-h1 bh-sub">MEP Engineering &amp; Advisory for High-Performance Buildings</h1>
-    </div>
-    <div class="bh-panel">
-      <div class="bh-words">
-        <p class="bh-lede">We work with building owners and the people behind better buildings. Better results for the people who work in them. Better things that happen because of them.</p>
-        <div class="bh-roll">
-          <div class="bh-win">
-            <ul class="bh-phr">
-          <li>Reducing costs.</li>
-          <li>Maximizing building and portfolio performance.</li>
-          <li>Speeding decarbonization.</li>
-          <li>Deepening resilience.</li>
-          <li>Curing headaches.</li>
-        </ul>
-          </div>
-        </div>
-      </div>
-      <div class="bh-sketch">
-        <img class="hero-doodle" src="a/hero-bs-base.png" alt="hand-drawn building systems diagram: an office building with natural-ventilation, roof-PV and radiant-floor-heating callouts, a crane lifting a roof truss, a sailboat on the bay, and people at street level" />
-        <div class="hero-parts" aria-hidden="true">
+  <section class="hero">
+    <img class="hero-doodle" src="a/hero-bs-base.png" alt="hand-drawn building systems diagram: an office building with natural-ventilation, roof-PV and radiant-floor-heating callouts, a crane lifting a roof truss, a sailboat on the bay, and people at street level" />
+    <!-- What moves once the opening has landed: the crane's load swings, the boat
+         sails out from behind the building and in behind the radiant-floor circle,
+         air streams through the ventilation section, one figure waves. Every layer
+         is cropped to the same box as the base, so none needs placement of its own;
+         each carries a measured pivot. -->
+    <div class="hero-parts" aria-hidden="true">
       <img class="hp hp-load" src="a/hero-bs-load.png" alt="" />
       <div class="hp hp-boat"><img class="hp-boat-in" src="a/hero-bs-boat.png" alt="" /></div>
             <svg class="hp hp-air" viewBox="0 0 2609 1515" focusable="false">
@@ -2344,9 +2092,31 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
       </svg>
       <img class="hp hp-wavearm" src="a/hero-bs-wavearm.png" alt="" />
     </div>
-      </div>
+    <p class="headline">
+      <span class="head-rot">
+        <span class="hr-item">Advanced spaces,<br /><em>engineered to<br />perform.</em></span>
+        <span class="hr-item">Building portfolios:<br />optimized,<br /><em>future-proofed.</em></span>
+        <span class="hr-item">Engineering<br />partners for<br /><em>the long haul.</em></span>
+        <span class="hr-item">Decarbonization<br />that<br /><em>gets built.</em></span>
+      </span>
+    </p>
+    <h1 class="hero-h1"><span class="eyebrow-line"></span>MEP Engineering &amp; Advisory for High-Performance Buildings</h1>
+
+    <div class="sub">
+      <p>Reducing costs. Maximizing building and portfolio performance. Speeding decarbonization. Deepening resilience. Curing headaches.</p>
+      <p>We provide MEP engineering and advisory for building owners and the people behind better buildings. Better results for the people who work in them. Better things that happen because of them.</p>
+      <p class="sub-sig">Point Energy. MEP Engineering. Advisory. Partners.</p>
     </div>
   </section>
+
+  <div class="scroll-cue reveal">
+    <span class="rule"></span>
+    <span>Scroll</span>
+    <svg class="arrow" width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7 1V17M1 11L7 17L13 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="rule"></span>
+  </div>
 
   <section class="marquee">
     <div class="marquee-track">
@@ -2699,7 +2469,7 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
   const setMenu = (open) => {
     menuOverlay.classList.toggle('open', open);
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    // Lock the page on , not : with overflow-x:clip on html, an
+    // Lock the page on <html>, not <body>: with overflow-x:clip on html, an
     // overflow:hidden body becomes its own scroll box and the sticky nav jumps
     // off-screen when the menu opens partway down the page.
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -3177,150 +2947,81 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
 })();
 </script>
 <div id="vtog"><button data-v="">Now</button><button data-v="sys" class="on">Recolored</button></div>
-<script>(function(){function set(c){document.body.classList.toggle('sys',c==='sys');document.querySelectorAll('#vtog button').forEach(function(x){x.classList.toggle('on',x.dataset.v===c)})}document.querySelectorAll('#vtog button').forEach(function(b){b.onclick=function(){set(b.dataset.v)}});set(new URLSearchParams(location.search).get('v')==='now'?'':'sys')})();</script><script>
+<script>(function(){function set(c){document.body.classList.toggle('sys',c==='sys');document.querySelectorAll('#vtog button').forEach(function(x){x.classList.toggle('on',x.dataset.v===c)})}document.querySelectorAll('#vtog button').forEach(function(b){b.onclick=function(){set(b.dataset.v)}});set(new URLSearchParams(location.search).get('v')==='now'?'':'sys')})();</script><script id="home-c-js">
 (function(){
-  var cards=[].slice.call(document.querySelectorAll('.pillars .pillar'));
-  var rail=document.createElement('div');rail.className='sf-rail';rail.setAttribute('aria-label','What we do');
+  // copy: "MEP Engineering & Advisory" said once (in the subheader); sign-off line removed
+  var sub=document.querySelector('.hero .sub');
+  if(sub){[].forEach.call(sub.querySelectorAll('p'),function(p){
+      p.innerHTML=p.innerHTML.replace('We provide MEP engineering and advisory for building owners','We work with building owners');});
+    var sig=sub.querySelector('.sub-sig');if(sig)sig.remove();}
+
+  // subheader under the headline: hold the headline box at its tallest statement so nothing jumps
+  var rot=document.querySelector('.head-rot'),items=rot?[].slice.call(rot.querySelectorAll('.hr-item')):[];
+  function fit(){if(!rot)return;rot.style.minHeight='';var h=0;items.forEach(function(it){h=Math.max(h,it.offsetHeight);});rot.style.minHeight=h+'px';}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  // featured: one fixed label
+  var ft=document.querySelector('.featured-text');
+  if(ft){var tag=document.createElement('div');tag.className='featured-tag pc-ftag';tag.textContent='Featured';ft.insertBefore(tag,ft.firstChild);}
+
+  // intro: the Pier 70 photo rounds its corners as it flies into the featured frame
+  (function(){var ph=document.querySelector('.intro-photo');if(!ph||!ph.getAnimations)return;
+    var n=0,t=setInterval(function(){n++;if(n>400){clearInterval(t);return;}
+      var a=ph.getAnimations()[0];if(!a)return;clearInterval(t);
+      var tm=a.effect.getTiming(),r=innerWidth>860?'28px':'22px';
+      ph.animate([{borderRadius:'0px'},{borderRadius:r}],{duration:tm.duration*0.3,delay:tm.delay-(a.currentTime||0),easing:'cubic-bezier(.2,.65,.2,1)',fill:'both'});
+    },25);})();
+
+  // the first paragraph's five phrases become a rolling list under the second paragraph
+  (function(){var sub=document.querySelector('.hero .sub');if(!sub)return;var ps=[].slice.call(sub.querySelectorAll('p:not(.sub-sig)'));if(ps.length<2)return;
+    var parts=(ps[0].textContent.trim().match(/[^.]+\./g)||[]).map(function(s){return s.trim();});if(parts.length<3)return;
+    var roll=document.createElement('div');roll.className='pc-roll';
+    roll.innerHTML='<div class="pc-win" aria-label="What we do"><ul>'+parts.concat(parts,parts).map(function(t,i){return '<li'+(i<parts.length||i>=2*parts.length?' aria-hidden="true"':'')+'>'+t+'</li>';}).join('')+'</ul></div>';
+    ps[1].parentNode.insertBefore(roll,ps[1].nextSibling);ps[0].remove();
+    var ul=roll.querySelector('ul'),all=[].slice.call(ul.children),n=parts.length,p=n,timer,pause;
+    function lh(){return all[0].getBoundingClientRect().height/(window.peZoom||1);}
+    function place(anim){ul.style.transition=anim?'':'none';ul.style.transform='translateY('+(lh()-p*lh())+'px)';
+      all.forEach(function(li,j){li.classList.toggle('hl',j===p)});if(!anim){ul.offsetHeight;ul.style.transition='';}}
+    function step(d){p+=d;place(true);if(p>=2*n||p<n)setTimeout(function(){if(p>=2*n)p-=n;else if(p<n)p+=n;place(false)},950);}
+    function start(){clearInterval(timer);timer=setInterval(function(){step(1)},4500);}
+    place(false);addEventListener('resize',function(){place(false)});
+    // starts with the headline, once the intro has revealed the hero
+    if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done'))start();
+    else{var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done')){mo.disconnect();start();}});
+      mo.observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(function(){if(!timer)start();},12000);}
+    // two-finger scroll or a swipe over the list moves it by hand; auto-roll resumes after 6s
+    var win=roll.querySelector('.pc-win'),acc=0,last=0,ty=null;
+    function nudge(d){var now=Date.now();if(now-last<180)return;last=now;step(d);clearInterval(timer);clearTimeout(pause);pause=setTimeout(start,6000);}
+    win.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>=36){nudge(acc>0?1:-1);acc=0;}},{passive:false});
+    win.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
+    win.addEventListener('touchmove',function(e){if(ty===null)return;var d=ty-e.touches[0].clientY;if(Math.abs(d)>28){e.preventDefault();nudge(d>0?1:-1);ty=e.touches[0].clientY;}},{passive:false});
+    win.addEventListener('touchend',function(){ty=null;});})();
+  // keep hyphenated terms whole in the featured descriptions
+  [].forEach.call(document.querySelectorAll('.fp-desc'),function(d){d.textContent=d.textContent.replace(/(\w)-(\w)/g,'$1\u2011$2');});
+  // stacking cards 01-04 with a progress rail
+  var cards=[].slice.call(document.querySelectorAll('.pillars .pillar'));if(!cards.length)return;
+  var rail=document.createElement('div');rail.className='pc-rail';rail.setAttribute('aria-label','What we do');
   cards.forEach(function(c,i){
-    c.dataset.n=i+1;c.style.setProperty('--i',i);c.id='sf-p'+(i+1);
-    var t=c.querySelector('.pillar-title').textContent;
-    var tab=document.createElement('div');tab.className='sf-tab';
-    tab.innerHTML='<span><b>0'+(i+1)+'</b>'+t+'</span>';
+    c.dataset.n=i+1;c.style.setProperty('--i',i);c.id='pc-p'+(i+1);
+    var tab=document.createElement('div');tab.className='pc-tab';
+    tab.innerHTML='<span><b>0'+(i+1)+'</b>'+c.querySelector('.pillar-title').textContent+'</span>';
     c.insertBefore(tab,c.firstChild);
-    var a=document.createElement('a');a.href='#sf-p'+(i+1);a.textContent='0'+(i+1);
-    a.onclick=function(e){e.preventDefault();
-      var grid=document.querySelector('.pillar-grid'),y=grid.getBoundingClientRect().top+scrollY;
-      var step=(cards[0].offsetHeight+innerHeight*0.22);window.scrollTo({top:y-88+i*step-(i*54),behavior:'smooth'});};
-    rail.appendChild(a);
-  });
+    var a=document.createElement('a');a.href='#pc-p'+(i+1);a.textContent='0'+(i+1);
+    a.onclick=function(e){e.preventDefault();var g=document.querySelector('.pillar-grid'),z=window.peZoom||1;
+      var y=g.getBoundingClientRect().top/z+scrollY,step=cards[0].offsetHeight+innerHeight*0.22/z;
+      scrollTo({top:y-88+i*step-i*54,behavior:'smooth'});};
+    rail.appendChild(a);});
   document.body.appendChild(rail);
   var grid=document.querySelector('.pillar-grid');
-  function tick(){
-    var g=grid.getBoundingClientRect();
+  function tick(){var g=grid.getBoundingClientRect(),z=window.peZoom||1;
     rail.classList.toggle('on',innerWidth>860&&g.top<innerHeight*0.5&&g.bottom>innerHeight*0.5);
-    var z=window.peZoom||1;var stuck=cards.map(function(c,i){var top=parseFloat(getComputedStyle(c).top);return c.getBoundingClientRect().top/z<=top+2;});
+    var stuck=cards.map(function(c){return c.getBoundingClientRect().top/z<=parseFloat(getComputedStyle(c).top)+2;});
     var active=0;stuck.forEach(function(s,i){if(s)active=i;});
-    cards.forEach(function(c,i){
-      var depth=0;for(var j=i+1;j<cards.length;j++)if(stuck[j])depth++;
-      c.style.transform=depth?'scale('+(1-depth*0.035)+')':'';
-      c.classList.toggle('sf-under',depth>0);
-    });
-    [].forEach.call(rail.children,function(a,i){a.classList.toggle('on',i===active);});
-  }
+    cards.forEach(function(c,i){var d=0;for(var j=i+1;j<cards.length;j++)if(stuck[j])d++;
+      c.style.transform=d?'scale('+(1-d*0.035)+')':'';c.classList.toggle('pc-under',d>0);});
+    [].forEach.call(rail.children,function(a,i){a.classList.toggle('on',i===active);});}
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
-
-  // pop-ins on card insides + proof logos
-  var pops=document.querySelectorAll('.pillars .pillar-body-wrap, .pillars .pillar-img, .proof-logo, .proof-lockup');
-  [].forEach.call(pops,function(el,i){el.classList.add('sf-pop');el.style.transitionDelay=(el.matches('.pillar-img')?'.12s':(el.closest('.proof')?(i%8)*0.06+'s':'0s'));});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2});
-  [].forEach.call(pops,function(el){io.observe(el);});
-  // spanning headline: the rotator's line breaks become spaces so each statement runs across
-  [].forEach.call(document.querySelectorAll('.head-rot br'),function(br){br.parentNode.replaceChild(document.createTextNode(' '),br);});
-  // copy (mockup): "MEP Engineering & Advisory" said once, in the subheader
-  (function(){var sub=document.querySelector('.hero .sub');if(!sub)return;
-    [].forEach.call(sub.querySelectorAll('p'),function(p){
-      if(/^We provide MEP engineering and advisory for building owners/.test(p.textContent))
-        p.textContent=p.textContent.replace('We provide MEP engineering and advisory for building owners','We work with building owners');});
-    var sig=sub.querySelector('.sub-sig');if(sig)sig.remove();})();
-  // hero: the eyebrow becomes the sub-header of the copy; the copy and the drawing share one panel
-  // that hugs them (top above the copy, right edge just past the drawing)
-  (function(){var hero=document.querySelector('.hero');if(!hero)return;
-    var h1=hero.querySelector('.hero-h1'),sub=hero.querySelector('.sub'),dd=hero.querySelector('.hero-doodle');
-    if(h1&&sub)sub.insertBefore(h1,sub.firstChild);
-    var rot=hero.querySelector('.head-rot'),items=rot?[].slice.call(rot.querySelectorAll('.hr-item')):[];
-    function fit(){var z=window.peZoom||1,desk=innerWidth>980;
-      if(rot){rot.style.minHeight='';var h=0;items.forEach(function(it){h=Math.max(h,it.offsetHeight);});rot.style.minHeight=h+'px';}
-      var pb=parseFloat(getComputedStyle(hero).paddingBottom)||50;
-      hero.style.setProperty('--db',pb+'px');
-      sub.style.minHeight=desk?(dd.getBoundingClientRect().height/z)+'px':'';
-      var hr=hero.getBoundingClientRect(),sr=sub.getBoundingClientRect(),dr=dd.getBoundingClientRect();
-      hero.style.setProperty('--pt',((Math.min(sr.top,desk?dr.top:sr.top)-hr.top)/z-64)+'px');
-      hero.style.setProperty('--pr',desk?Math.max(24,(hr.right-dr.right)/z-56)+'px':'16px');}
-    fit();addEventListener('resize',fit);addEventListener('load',fit);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,5000);})();
-  // intro: the Pier 70 photo rounds its corners as it flies down into the featured frame
-  (function(){var ph=document.querySelector('.intro-photo');if(!ph||!ph.getAnimations)return;
-    var n=0,t=setInterval(function(){n++;if(n>400){clearInterval(t);return;}
-      var a=ph.getAnimations()[0];if(!a)return;clearInterval(t);
-      var tm=a.effect.getTiming(),r=innerWidth>860?'28px':'22px';
-      ph.animate([{borderRadius:'0px'},{borderRadius:r}],{duration:tm.duration*0.3,delay:tm.delay-(a.currentTime||0),easing:'cubic-bezier(.2,.65,.2,1)',fill:'both'});
-    },25);})();
-  // intro: the Pier 70 photo rounds its corners as it flies down into the featured frame
-  (function(){var ph=document.querySelector('.intro-photo');if(!ph||!ph.getAnimations)return;
-    var n=0,t=setInterval(function(){n++;if(n>400){clearInterval(t);return;}
-      var a=ph.getAnimations()[0];if(!a)return;clearInterval(t);
-      var tm=a.effect.getTiming(),r=innerWidth>860?'28px':'22px';
-      ph.animate([{borderRadius:'0px'},{borderRadius:r}],{duration:tm.duration*0.3,delay:tm.delay-(a.currentTime||0),easing:'cubic-bezier(.2,.65,.2,1)',fill:'both'});
-    },25);})();
-  // hero first paragraph: each phrase fades in after the last, starting when the hero text arrives
-  (function(){var sub=document.querySelector('.hero .sub'),p=sub&&sub.querySelector('p');if(!p)return;
-    var parts=p.textContent.trim().match(/[^.]+\.\s*/g)||[p.textContent];
-    p.innerHTML=parts.map(function(t){return '<span class="sf-ph">'+t+'</span>';}).join('');
-    var spans=[].slice.call(p.querySelectorAll('.sf-ph'));
-    function go(){spans.forEach(function(s,i){setTimeout(function(){s.classList.add('in');},250+i*260);});
-      setTimeout(function(){sub.classList.add('sf-rest');},250+spans.length*260+150);}
-    if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done')){go();return;}
-    var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')||document.body.classList.contains('intro-done')){mo.disconnect();go();}});
-    mo.observe(document.body,{attributes:true,attributeFilter:['class']});})();
-})();
-</script><script id="hero-b-js">
-(function(){
-  var h=[].slice.call(document.querySelectorAll('.bh-head')),i=0;
-  var ul=document.querySelector('.bh-win .bh-phr'),orig=[].slice.call(ul.children),n=orig.length,p=0;
-  orig.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');ul.appendChild(c);});   // a second copy so the roll can loop
-  var all=[].slice.call(ul.children);
-  function lh(){return all[0].getBoundingClientRect().height;}
-  function place(anim){ul.style.transition=anim?'':'none';ul.style.transform='translateY('+(lh()-p*lh())+'px)';
-    all.forEach(function(li,j){li.classList.toggle('hl',j===p)});if(!anim){ul.offsetHeight;ul.style.transition='';}}
-  function step(d){p+=d;if(p<0){p=n;place(false);p=n-1;}place(true);
-    if(p>=n){setTimeout(function(){p-=n;place(false)},950);}}
-  function show(k){h.forEach(function(e,j){e.classList.toggle('on',j===k)});}
-  show(0);place(false);
-  var timer=setInterval(tickAll,4000);
-  // the intro covers the hero for ~4s: restart the rotation when the headline is revealed, so statement 1 gets its full time
-  if(!document.body.classList.contains('intro-text-in')&&!document.body.classList.contains('intro-done')){
-    var mo=new MutationObserver(function(){if(document.body.classList.contains('intro-text-in')){mo.disconnect();clearInterval(timer);timer=setInterval(tickAll,4000);}});
-    mo.observe(document.body,{attributes:true,attributeFilter:['class']});}
-  function tickAll(){i=(i+1)%h.length;show(i);step(1);}
-  addEventListener('resize',function(){place(false)});
-  // two-finger scroll (trackpad / wheel) or a swipe over the list moves it by hand; auto-roll pauses, then resumes
-  var win=document.querySelector('.bh-win'),acc=0,last=0,pause;
-  function nudge(d){var now=Date.now();if(now-last<180)return;last=now;step(d);
-    clearInterval(timer);clearTimeout(pause);pause=setTimeout(function(){timer=setInterval(tickAll,4000);},6000);}
-  win.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();
-    acc+=e.deltaY;if(Math.abs(acc)>=36){nudge(acc>0?1:-1);acc=0;}},{passive:false});
-  var ty=null;
-  win.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
-  win.addEventListener('touchmove',function(e){if(ty===null)return;var d=ty-e.touches[0].clientY;
-    if(Math.abs(d)>28){e.preventDefault();nudge(d>0?1:-1);ty=e.touches[0].clientY;}},{passive:false});
-  win.addEventListener('touchend',function(){ty=null;});
-  win.style.cursor='ns-resize';
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var top=document.querySelector('.bh-top'),panel=document.querySelector('.bh-panel'),words=document.querySelector('.bh-words'),sk=document.querySelector('.bh-sketch');
-  function tick(){
-    var y=window.scrollY,k=Math.min(y/innerHeight,1.2);
-    if(document.body.classList.contains('intro-lock')){requestAnimationFrame(tick);return;}
-    top.style.transform='translateY('+(y*.45)+'px) scale('+(1-k*.06)+')';   // headline lags and sinks under the panel
-    top.style.opacity=String(Math.max(0,1-k*.9));
-    // the panel scrolls with the page (no gap above the curve); the headline sinking behind it does the sliding-over
-    words.style.transform='translateY('+(-y*.08)+'px)';
-    sk.style.transform='translateY('+(-Math.min(y,500)*.06)+'px)';
-    requestAnimationFrame(tick);}
-  tick();
-  // "Featured" label stays put; the photo sits as far below the scroll bar as the panel sits above it
-  (function(){var ft=document.querySelector('.featured-text');if(!ft)return;
-    var tag=document.createElement('div');tag.className='featured-tag bh-ftag';tag.textContent='Featured';
-    ft.insertBefore(tag,ft.firstChild);
-    var fe=document.querySelector('.featured'),mq=document.querySelector('.marquee'),pn=document.querySelector('.bh-panel');
-    function gap(){var it=[].slice.call(mq.querySelectorAll('.marquee-item')).map(function(e){return e.getBoundingClientRect()})[0];
-      var z=window.peZoom||1,above=(it.top-pn.getBoundingClientRect().bottom)/z,belowText=(fe.getBoundingClientRect().top-it.bottom)/z;
-      fe.style.setProperty('--ftop',Math.max(0,Math.round(above-belowText))+'px');}
-    gap();addEventListener('resize',gap);addEventListener('load',gap);if(document.fonts)document.fonts.ready.then(gap);setTimeout(gap,3000);})();
-  // keep hyphenated terms whole (no "all-" / "electric" split)
-  [].forEach.call(document.querySelectorAll('.fp-desc'),function(d){d.textContent=d.textContent.replace(/(\w)-(\w)/g,'$1\u2011$2');});
 })();
 </script>
-
-
-
+</body>
 </html>
