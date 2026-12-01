@@ -2157,6 +2157,30 @@ body .marquee{padding:22px 0 !important}
 .bh-head.on .acc{animation:bhSweep 2.2s cubic-bezier(.45,0,.25,1) .25s both}
 @keyframes bhSweep{from{background-position:100% 0}to{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none}}
+
+/* featured: one fixed "Featured" label (no dates); project text centred on the photo; photo spaced to mirror the gap above the scroll bar */
+.featured-cap .featured-tag{display:none !important}
+.bh-ftag{display:block;margin-bottom:18px}
+@media (min-width:861px){
+  .featured{align-items:stretch !important}
+  .featured-text{display:flex !important;flex-direction:column;justify-content:center;padding-top:var(--ftop,32px) !important;padding-bottom:0 !important}
+  .featured-frame{top:var(--ftop,32px) !important}
+  .featured{padding-top:0 !important}
+}
+
+/* descenders were clipped by the text-clip box; slower sweep */
+.bh-head .acc{padding-bottom:.14em;margin-bottom:-.14em}
+.bh-head.on .acc{animation-duration:6s !important}
+
+/* featured text: keep the caption grid (captions stacked in one cell), label + caption + controls centred as one group */
+@media (min-width:861px){
+  .featured-text{display:grid !important;align-content:center;justify-content:start}
+}
+.featured-text .bh-ftag{grid-area:1/1}
+.featured-text .featured-cap{grid-area:2/1 !important}
+.featured-text .featured-ctrl{grid-area:3/1 !important}
+/* sweep starts the moment the blue line appears */
+.bh-head.on .acc{animation-delay:0s !important}
 </style>
 
 
@@ -3268,6 +3292,17 @@ body .marquee{padding:22px 0 !important}
     sk.style.transform='translateY('+(-Math.min(y,500)*.06)+'px)';
     requestAnimationFrame(tick);}
   tick();
+  // "Featured" label stays put; the photo sits as far below the scroll bar as the panel sits above it
+  (function(){var ft=document.querySelector('.featured-text');if(!ft)return;
+    var tag=document.createElement('div');tag.className='featured-tag bh-ftag';tag.textContent='Featured';
+    ft.insertBefore(tag,ft.firstChild);
+    var fe=document.querySelector('.featured'),mq=document.querySelector('.marquee'),pn=document.querySelector('.bh-panel');
+    function gap(){var it=[].slice.call(mq.querySelectorAll('.marquee-item')).map(function(e){return e.getBoundingClientRect()})[0];
+      var z=window.peZoom||1,above=(it.top-pn.getBoundingClientRect().bottom)/z,belowText=(fe.getBoundingClientRect().top-it.bottom)/z;
+      fe.style.setProperty('--ftop',Math.max(0,Math.round(above-belowText))+'px');}
+    gap();addEventListener('resize',gap);addEventListener('load',gap);if(document.fonts)document.fonts.ready.then(gap);setTimeout(gap,3000);})();
+  // keep hyphenated terms whole (no "all-" / "electric" split)
+  [].forEach.call(document.querySelectorAll('.fp-desc'),function(d){d.textContent=d.textContent.replace(/(\w)-(\w)/g,'$1\u2011$2');});
 })();
 </script>
 
