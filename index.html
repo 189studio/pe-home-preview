@@ -3198,7 +3198,7 @@ body.intro-lock:not(.intro-text-in) .bh-head.on .acc{animation:none !important}
   function tick(){
     var g=grid.getBoundingClientRect();
     rail.classList.toggle('on',innerWidth>860&&g.top<innerHeight*0.5&&g.bottom>innerHeight*0.5);
-    var stuck=cards.map(function(c,i){var top=parseFloat(getComputedStyle(c).top);return c.getBoundingClientRect().top<=top+1;});
+    var z=window.peZoom||1;var stuck=cards.map(function(c,i){var top=parseFloat(getComputedStyle(c).top);return c.getBoundingClientRect().top/z<=top+2;});
     var active=0;stuck.forEach(function(s,i){if(s)active=i;});
     cards.forEach(function(c,i){
       var depth=0;for(var j=i+1;j<cards.length;j++)if(stuck[j])depth++;
