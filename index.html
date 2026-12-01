@@ -2184,6 +2184,11 @@ body .marquee{padding:22px 0 !important}
 
 /* slower sweep */
 .bh-head.on .acc{animation-duration:10s !important}
+
+/* sweep: band already entering on the first frame, fast start, long soft finish */
+@keyframes bhSweep2{from{background-position:88% 0}to{background-position:0% 0}}
+.bh-head.on .acc{animation:bhSweep2 6.5s cubic-bezier(.2,.55,.35,1) 0s both !important}
+@media (prefers-reduced-motion:reduce){.bh-head.on .acc{animation:none !important}}
 </style>
 
 
